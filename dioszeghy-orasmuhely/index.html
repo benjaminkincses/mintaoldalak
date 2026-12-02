@@ -182,7 +182,7 @@ nav.scrolled{background:rgba(3,12,30,.78);backdrop-filter:blur(14px);border-colo
 .gl-load{
   position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;z-index:2;pointer-events:none;
 }
-.gl-load.off{opacity:0}
+.gl-load.off{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 .gl-load .box{text-align:center;color:var(--muted)}
 .gl-load .t{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:800;margin-bottom:14px}
 .gl-load .bar{width:180px;height:3px;border-radius:3px;background:rgba(125,180,255,.18);margin:0 auto;overflow:hidden}
@@ -192,7 +192,7 @@ nav.scrolled{background:rgba(3,12,30,.78);backdrop-filter:blur(14px);border-colo
 .gl-fallback.on{display:grid}
 .gl-fallback img{width:min(300px,70%);border-radius:20px;border:1px solid rgba(201,163,92,.4);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .drag-hint{
-  position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);z-index:3;
+  position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);z-index:3;pointer-events:none;
   display:inline-flex;align-items:center;gap:8px;color:var(--muted);
   font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
 }
@@ -210,11 +210,11 @@ nav.scrolled{background:rgba(3,12,30,.78);backdrop-filter:blur(14px);border-colo
 .hero-mark{
   position:absolute;right:-2%;top:52%;transform:rotate(90deg) translateX(50%);transform-origin:right center;
   font-family:'Fraunces',serif;font-size:15px;letter-spacing:.55em;color:rgba(141,188,255,.28);
-  text-transform:uppercase;white-space:nowrap;display:none;
+  text-transform:uppercase;white-space:nowrap;display:none;pointer-events:none;
 }
 .scroll-cue{
   position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
-  width:24px;height:40px;border:1.5px solid rgba(141,188,255,.4);border-radius:14px;display:none;
+  width:24px;height:40px;border:1.5px solid rgba(141,188,255,.4);border-radius:14px;display:none;pointer-events:none;
 }
 .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--brass-2);animation:cue 2s infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
@@ -275,11 +275,14 @@ nav.scrolled{background:rgba(3,12,30,.78);backdrop-filter:blur(14px);border-colo
 .exp-label.right .tag{left:14px}
 .exp-label.left .tag{right:14px}
 .exp-label.left .dot{left:auto;right:-4px}
+.exp-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.exp-lines line{stroke:rgba(238,212,156,.55);stroke-width:1}
+.exp-stage.exp-narrow .exp-label .tag{font-size:11px;padding:5px 9px;letter-spacing:.02em}
 .exp-bar{
   display:flex;align-items:center;gap:16px;padding:20px 22px;border-top:1px solid var(--line);
   background:rgba(3,12,30,.6);flex-wrap:wrap;
 }
-.exp-bar .lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.exp-bar .lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d7e3fa;white-space:nowrap;flex:none}
 .exp-bar .lab.on{color:var(--brass-2)}
 input[type=range].exp-range{
   -webkit-appearance:none;appearance:none;flex:1;min-width:140px;height:26px;background:transparent;cursor:pointer;
@@ -367,7 +370,7 @@ input[type=range].exp-range::-moz-range-thumb{
 .grid-reviews{display:grid;gap:18px}
 .rev{display:flex;flex-direction:column;gap:14px}
 .rev .stars svg{width:16px;height:16px}
-.rev q{font-family:'Fraunces',serif;font-size:17.5px;line-height:1.55;quotes:"„" """}
+.rev q{font-family:'Fraunces',serif;font-size:17.5px;line-height:1.55;quotes:"„" "“" "‚" "‘"}
 .rev .who{display:flex;align-items:center;gap:12px;margin-top:auto}
 .rev .ava{
   width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
@@ -448,7 +451,7 @@ a.rating-row:hover .rating-txt{color:var(--ink)}
   .grid-services{grid-template-columns:1fr 1fr}
   .grid-work{grid-template-columns:1fr 1fr}
   .grid-reviews{grid-template-columns:repeat(3,1fr)}
-  .hours-grid{grid-template-columns:1.25fr .85fr}
+  .hours-grid{grid-template-columns:1.15fr .85fr}
   .contact-grid{grid-template-columns:.9fr 1.1fr}
   .callbar{display:none}
   footer{padding-bottom:44px}
@@ -528,7 +531,7 @@ a.rating-row:hover .rating-txt{color:var(--ink)}
         <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusTxt"></span></span>
       </div>
       <p class="hero-today rv" style="--d:.34s">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span id="heroToday"></span>
       </p>
       <div class="cta-row rv" style="--d:.38s">
@@ -630,6 +633,7 @@ a.rating-row:hover .rating-txt{color:var(--ink)}
     <div class="exp-shell rv">
       <div class="exp-stage" id="expStage">
         <div class="exp-labels" id="expLabels">
+          <svg class="exp-lines" id="expLines" aria-hidden="true"></svg>
           <div class="exp-label right" data-part="glass"><span class="dot"></span><span class="tag" data-i18n="partGlass">Óraüveg</span></div>
           <div class="exp-label left" data-part="bezel"><span class="dot"></span><span class="tag" data-i18n="partBezel">Tokkeret</span></div>
           <div class="exp-label right" data-part="hands"><span class="dot"></span><span class="tag" data-i18n="partHands">Mutatók</span></div>
@@ -824,11 +828,11 @@ a.rating-row:hover .rating-txt{color:var(--ink)}
     <div class="contact-grid">
       <div class="card contact-card rv">
         <div class="crow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span><b data-i18n="addrL">Cím</b><br>1036 Budapest, Lajos u. 43.<br><span data-i18n="chipDoor">Keresse a kék ajtót</span></span>
         </div>
         <div class="crow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
           <span><b data-i18n="hrsL">Nyitvatartás</b><br><span data-i18n="hrsV">Hétfő – Péntek: 10:00 – 12:30 és 13:30 – 17:00</span></span>
         </div>
         <div>
@@ -1187,8 +1191,9 @@ if(heroStage) heroStage.dataset.module = '1';
 const manager = new THREE.LoadingManager();
 function setBar(barId, pctId, p){
   const bar = document.getElementById(barId), pct = document.getElementById(pctId);
-  if(bar) bar.style.width = (p * 100).toFixed(0) + '%';
-  if(pct) pct.textContent = (p * 100).toFixed(0) + '%';
+  const pc = Math.max(0, Math.min(1, p));
+  if(bar) bar.style.width = (pc * 100).toFixed(0) + '%';
+  if(pct) pct.textContent = (pc * 100).toFixed(0) + '%';
 }
 const loader = new GLTFLoader(manager);
 let watchPromise = null;
@@ -1196,7 +1201,11 @@ function startWatchLoad(){
   if(watchPromise) return watchPromise;
   if(heroStage) heroStage.dataset.loading = '1';
   watchPromise = new Promise(function(resolve, reject){
-    loader.load('assets/watch.glb', resolve, function(ev){
+    loader.load('assets/watch.glb', function(gltf){
+      setBar('heroBar', 'heroPct', 1);
+      setBar('expBar', 'expPct', 1);
+      resolve(gltf);
+    }, function(ev){
       if(ev && ev.total){
         const p = ev.loaded / ev.total;
         setBar('heroBar', 'heroPct', p);
@@ -1539,15 +1548,36 @@ async function initExploded(){
     document.querySelectorAll('#expLabels .exp-label').forEach(function(elm){
       labelEls[elm.getAttribute('data-part')] = elm;
     });
+    const linesSvg = document.getElementById('expLines');
+    const lineEls = {};
+    if(linesSvg){
+      PARTS.forEach(function(part){
+        const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        ln.setAttribute('opacity', '0');
+        linesSvg.appendChild(ln);
+        lineEls[part.key] = ln;
+      });
+    }
     const v3 = new THREE.Vector3();
     let labelLang = null;
-    const tagWCache = {}, labelState = {};
+    const tagWCache = {}, tagHCache = {}, labelState = {};
+    let labelNarrow = null;
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){
+        labelLang = null; labelNarrow = null; settleFrames = 0;
+        if(reduceMotion) renderExp();
+      });
+    }
     function updateLabels(easeT){
       const w = expStage.clientWidth, h = expStage.clientHeight;
       const fade = THREE.MathUtils.clamp((easeT - 0.05) / 0.25, 0, 1);
-      if(labelLang !== document.documentElement.lang){
+      const narrow = w < 720;
+      if(expStage.classList.contains('exp-narrow') !== narrow) expStage.classList.toggle('exp-narrow', narrow);
+      if(labelLang !== document.documentElement.lang || labelNarrow !== narrow){
         Object.keys(tagWCache).forEach(function(k){ delete tagWCache[k]; });
+        Object.keys(tagHCache).forEach(function(k){ delete tagHCache[k]; });
         labelLang = document.documentElement.lang;
+        labelNarrow = narrow;
       }
       const items = [];
       PARTS.forEach(function(part){
@@ -1560,28 +1590,40 @@ async function initExploded(){
         if(v3.z > 1 || v3.z < -1){ items.push({ part: part, elm: elm, hidden: true }); return; }
         const x = (v3.x * 0.5 + 0.5) * w, y = (-v3.y * 0.5 + 0.5) * h;
         const tag = elm.querySelector('.tag');
-        let tw = tagWCache[part.key];
-        if(!tw){ tw = tag ? tag.offsetWidth : 90; tagWCache[part.key] = tw; }
-        const th = 26;
-        let tx = part.side === 'right' ? x + 14 : x - 14 - tw;
-        let ty = y - 13;
-        tx = Math.max(6, Math.min(w - 6 - tw, tx));
-        ty = Math.max(8, Math.min(h - 8 - th, ty));
+        let tw = tagWCache[part.key], th = tagHCache[part.key];
+        if(!tw || !th){
+          tw = tag ? tag.offsetWidth : 90;
+          th = tag ? tag.offsetHeight : 26;
+          tagWCache[part.key] = tw; tagHCache[part.key] = th;
+        }
+        const tx = part.side === 'right' ? w - 10 - tw : 10;
+        const ty = y - th / 2;
         items.push({ part: part, elm: elm, tag: tag, x: x, y: y, tx: tx, ty: ty, tw: tw, th: th, hidden: false });
       });
-      const vis = items.filter(function(i){ return !i.hidden; }).sort(function(a, b){ return a.ty - b.ty; });
-      for(let i = 1; i < vis.length; i++){
-        if(vis[i].ty < vis[i-1].ty + vis[i].th + 4) vis[i].ty = vis[i-1].ty + vis[i].th + 4;
-      }
-      for(let i = vis.length - 1; i >= 0; i--){
-        if(vis[i].ty > h - 8 - vis[i].th) vis[i].ty = h - 8 - vis[i].th;
-        if(i < vis.length - 1 && vis[i].ty + vis[i].th + 4 > vis[i+1].ty) vis[i].ty = vis[i+1].ty - vis[i].th - 4;
-        if(vis[i].ty < 8) vis[i].ty = 8;
+      const vis = items.filter(function(i){ return !i.hidden; });
+      if(narrow){
+        vis.sort(function(a, b){ return a.y - b.y; });
+        vis.forEach(function(it, idx){ it.tx = 10; it.ty = 8 + idx * (it.th + 6); });
+      } else {
+        ['left', 'right'].forEach(function(side){
+          const col = vis.filter(function(i){ return i.part.side === side; });
+          col.sort(function(a, b){ return a.ty - b.ty; });
+          for(let i = 1; i < col.length; i++){
+            if(col[i].ty < col[i-1].ty + col[i].th + 6) col[i].ty = col[i-1].ty + col[i].th + 6;
+          }
+          for(let i = col.length - 1; i >= 0; i--){
+            if(col[i].ty > h - 8 - col[i].th) col[i].ty = h - 8 - col[i].th;
+            if(i < col.length - 1 && col[i].ty + col[i].th + 6 > col[i+1].ty) col[i].ty = col[i+1].ty - col[i].th - 6;
+            if(col[i].ty < 8) col[i].ty = 8;
+          }
+        });
       }
       items.forEach(function(it){
         const elm = it.elm, prev = labelState[it.part.key];
+        const ln = lineEls[it.part.key];
         if(it.hidden){
           if(elm.style.opacity !== '0') elm.style.opacity = '0';
+          if(ln && ln.getAttribute('opacity') !== '0') ln.setAttribute('opacity', '0');
           labelState[it.part.key] = { o: '0' };
           return;
         }
@@ -1593,7 +1635,20 @@ async function initExploded(){
         if(it.tag && (!prev || prev.g !== gStr)) it.tag.style.transform = gStr;
         const oStr = fade.toFixed(2);
         if(!prev || prev.o !== oStr) elm.style.opacity = oStr;
-        labelState[it.part.key] = { t: tStr, g: gStr, o: oStr };
+        const st = { t: tStr, g: gStr, o: oStr };
+        if(ln){
+          const lx = (it.tx + it.tw / 2 < w / 2) ? it.tx + it.tw : it.tx;
+          const ly = it.ty + it.th / 2;
+          const lStr = it.x.toFixed(1) + ',' + it.y.toFixed(1) + ',' + lx.toFixed(1) + ',' + ly.toFixed(1);
+          if(!prev || prev.l !== lStr){
+            ln.setAttribute('x1', it.x.toFixed(1)); ln.setAttribute('y1', it.y.toFixed(1));
+            ln.setAttribute('x2', lx.toFixed(1)); ln.setAttribute('y2', ly.toFixed(1));
+          }
+          const loStr = (fade * 0.8).toFixed(2);
+          if(!prev || prev.lo !== loStr) ln.setAttribute('opacity', loStr);
+          st.l = lStr; st.lo = loStr;
+        }
+        labelState[it.part.key] = st;
       });
     }
 
